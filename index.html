@@ -415,9 +415,9 @@
     </div>
 
     <script>
-        // --- 1. CẤU HÌNH SUPABASE & API (GIỮ NGUYÊN KHÔNG ĐỤNG VÀO) ---
+        // --- 1. CẤU HÌNH SUPABASE & API ---
         const SUPABASE_URL = "https://ihtcqprghtxhflzmydwh.supabase.co";
-        const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+        const SUPABASE_ANON_KEY = "sb_publishable_6C3mUdS-GwT7DYcy_qBTaw_R3voc5Ed";
 
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
@@ -564,7 +564,7 @@
                 if (error) throw error;
                 await syncFromServer();
             } catch (e) {
-                alert("Lỗi cập nhật lên Supabase! Vui lòng kiểm tra lại Anon Key.");
+                alert("Lỗi cập nhật lên Supabase! Vui lòng kiểm tra lại cấu hình bảng site_data.");
             }
         }
 
