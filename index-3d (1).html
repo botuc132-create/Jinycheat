@@ -1,0 +1,2709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05060d">
+    <title>Jinny Cheat Ghet Ket</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+
+        *, *::before, *::after { box-sizing: border-box; }
+
+        :root {
+            --bg: #05060d;
+            --line: rgba(255, 255, 255, 0.085);
+            --line-2: rgba(255, 255, 255, 0.16);
+            --cyan: #22d3ee;
+            --cyan-soft: #7dd3fc;
+            --violet: #8b5cf6;
+            --amber: #f5b544;
+            --txt: #eef2ff;
+            --muted: #9aa4c4;
+            --muted-2: #6d7796;
+            --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body { margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            background-position: center;
+            background-size: cover;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--txt);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #scene3d {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            display: block;
+            pointer-events: none;
+        }
+
+        #bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 14, 0.20);
+            z-index: 1;
+            pointer-events: none;
+            display: none;
+        }
+
+        #netlify-badge, iframe[src*="netlify"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            pointer-events: none !important;
+        }
+
+        .hidden { display: none !important; }
+        .opacity-0 { opacity: 0; }
+
+        .shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 468px;
+            margin: 0 auto;
+            padding: 20px 16px 48px;
+        }
+
+        /* ---------- BRAND ---------- */
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 22px;
+            text-decoration: none;
+        }
+        .brand-icon {
+            width: 38px; height: 38px;
+            border-radius: 13px;
+            display: grid; place-items: center;
+            background: linear-gradient(150deg, #67e8f9 0%, #22d3ee 35%, #0e7490 70%, #312e81 100%);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.55) inset,
+                        0 -3px 8px rgba(0, 0, 0, 0.35) inset,
+                        0 12px 24px -10px rgba(34, 211, 238, 0.9),
+                        0 0 0 1px rgba(255, 255, 255, 0.08);
+            animation: floaty 6s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .brand-icon svg { width: 20px; height: 20px; fill: #04121a; }
+        .brand-name {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+            transition: color 0.2s;
+        }
+        .brand:hover .brand-name { color: var(--cyan-soft); }
+
+        /* ---------- HERO ---------- */
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 12px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            cursor: pointer;
+        }
+        .dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan), 0 0 22px rgba(34, 211, 238, 0.6);
+            animation: pulse 2.2s ease-in-out infinite;
+        }
+        .hero {
+            margin: 0 0 18px;
+            font-size: clamp(30px, 8.6vw, 40px);
+            line-height: 1.06;
+            font-weight: 900;
+            letter-spacing: -0.035em;
+        }
+        .hero span { display: block; }
+        .hero .line1 {
+            color: #ffffff;
+            text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        .hero .line2 {
+            background: linear-gradient(96deg, #a5f3fc 0%, #22d3ee 42%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 8px 24px rgba(34, 211, 238, 0.35));
+        }
+
+        /* ---------- CARD ---------- */
+        .card {
+            position: relative;
+            border-radius: 26px;
+            padding: 20px;
+            background: linear-gradient(165deg, rgba(28, 33, 57, 0.82) 0%, rgba(11, 13, 26, 0.93) 100%);
+            border: 1px solid var(--line);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.09) inset,
+                        0 -1px 0 rgba(0, 0, 0, 0.6) inset,
+                        0 34px 70px -26px rgba(0, 0, 0, 0.95),
+                        0 0 60px -30px rgba(34, 211, 238, 0.5);
+            backdrop-filter: blur(16px) saturate(135%);
+            -webkit-backdrop-filter: blur(16px) saturate(135%);
+            transform-style: preserve-3d;
+            will-change: transform;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: radial-gradient(130% 74% at 50% -22%, rgba(34, 211, 238, 0.20) 0%, transparent 62%);
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13),
+                        inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+        }
+        .card > * { position: relative; z-index: 1; }
+
+        .kicker {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cyan);
+            margin-bottom: 7px;
+        }
+        .card h2 {
+            margin: 0 0 5px;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #fff;
+        }
+        .card .sub {
+            margin: 0 0 18px;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        /* ---------- FORM ---------- */
+        .field { margin-bottom: 14px; }
+        .label {
+            display: block;
+            margin-bottom: 7px;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.13em;
+            text-transform: uppercase;
+            color: var(--muted-2);
+        }
+        .select-wrapper { position: relative; }
+        .select-wrapper::after {
+            content: '';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            width: 8px; height: 8px;
+            border-right: 2px solid #8b96b8;
+            border-bottom: 2px solid #8b96b8;
+            transform: translateY(-68%) rotate(45deg);
+            pointer-events: none;
+        }
+
+        select.ctl, input.ctl, textarea.ctl {
+            width: 100%;
+            appearance: none;
+            -webkit-appearance: none;
+            background: linear-gradient(180deg, rgba(9, 11, 22, 0.96) 0%, rgba(15, 18, 34, 0.96) 100%);
+            border: 1px solid var(--line-2);
+            border-radius: 14px;
+            padding: 13px 40px 13px 15px;
+            color: #fff;
+            font-size: 14.5px;
+            font-family: inherit;
+            font-weight: 500;
+            outline: none;
+            box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.6),
+                        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+            transition: border-color 0.16s ease, box-shadow 0.16s ease;
+            cursor: pointer;
+        }
+        select.ctl:focus, input.ctl:focus, textarea.ctl:focus {
+            border-color: rgba(34, 211, 238, 0.6);
+            box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.55),
+                        0 0 0 3px rgba(34, 211, 238, 0.13);
+        }
+        select.ctl option { background: #0b0e1a; color: #fff; }
+        textarea.ctl {
+            padding: 11px 13px;
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.6;
+            resize: vertical;
+            cursor: text;
+        }
+        input.ctl { cursor: text; }
+
+        .ctl.sm {
+            padding: 10px 34px 10px 12px;
+            font-size: 12px;
+            border-radius: 11px;
+        }
+        input.ctl.sm { padding-right: 12px; }
+        textarea.ctl.sm { padding: 9px 11px; font-size: 11.5px; }
+
+        /* ---------- PROVIDER ---------- */
+        .provider {
+            position: relative;
+            overflow: hidden;
+            padding: 12px 14px;
+            border-radius: 15px;
+            text-align: center;
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.16) 0%, rgba(56, 72, 160, 0.14) 100%);
+            border: 1px solid rgba(34, 211, 238, 0.42);
+            box-shadow: 0 0 26px -10px rgba(34, 211, 238, 0.6),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+        .provider b {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 16.5px;
+            font-weight: 800;
+            color: #ccf7ff;
+            letter-spacing: -0.01em;
+        }
+        .provider span {
+            display: block;
+            margin-top: 2px;
+            font-size: 12px;
+            color: #b7c2dc;
+        }
+        .provider::after {
+            content: '';
+            position: absolute;
+            inset: -70% -30%;
+            background: linear-gradient(100deg, transparent 42%, rgba(255, 255, 255, 0.13) 50%, transparent 58%);
+            transform: translateX(-55%);
+            animation: sheen 7s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        /* ---------- STATS ---------- */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 13px;
+        }
+        .stat-label {
+            margin-bottom: 6px;
+            font-size: 9.5px;
+            font-weight: 800;
+            letter-spacing: 0.11em;
+            text-transform: uppercase;
+            color: var(--muted-2);
+        }
+        .stat-val {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 4px;
+            padding: 11px 10px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, rgba(12, 15, 28, 0.9) 0%, rgba(19, 23, 41, 0.76) 100%);
+            border: 1px solid var(--line);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06),
+                        0 8px 16px -12px #000;
+        }
+        .stat-val b { font-size: 14px; font-weight: 800; color: #fff; }
+        .stat-val em { font-style: normal; font-size: 10.5px; color: var(--muted); }
+
+        /* ---------- QUOTA ---------- */
+        .quota {
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            border-radius: 14px;
+            background: linear-gradient(180deg, rgba(10, 13, 25, 0.92) 0%, rgba(16, 20, 36, 0.82) 100%);
+            border: 1px solid var(--line);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .quota-top {
+            margin-bottom: 4px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #cdd6ee;
+        }
+        .quota-top b { color: var(--cyan); font-weight: 800; }
+        #cooldown-status-text {
+            font-family: var(--mono);
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+            word-break: break-word;
+        }
+        #cooldown-status-text.text-amber-300 { color: #fbbf24; }
+        .ocean-text { color: var(--cyan-soft); }
+
+        /* ---------- BUTTON ---------- */
+        .btn-primary {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            padding: 16px 18px;
+            border: 0;
+            border-radius: 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.01em;
+            color: #04121a;
+            background: linear-gradient(180deg, #9df4ff 0%, #34d8ee 42%, #10a9c6 100%);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85) inset,
+                        0 -3px 0 rgba(3, 32, 42, 0.32) inset,
+                        0 8px 0 -2px #0a6377,
+                        0 18px 34px -12px rgba(34, 211, 238, 0.85);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+            transform: translateY(0);
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .btn-primary:hover:not(:disabled) { filter: brightness(1.05); }
+        .btn-primary:active:not(:disabled) {
+            transform: translateY(5px);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset,
+                        0 -2px 0 rgba(3, 32, 42, 0.3) inset,
+                        0 3px 0 -1px #0a6377,
+                        0 8px 18px -10px rgba(34, 211, 238, 0.7);
+        }
+        .btn-primary:disabled {
+            cursor: not-allowed;
+            color: #9fb3bd;
+            background: linear-gradient(180deg, #2b3a45 0%, #1b2830 100%);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset,
+                        0 6px 0 -2px #0e161c,
+                        0 12px 24px -16px #000;
+            transform: translateY(0);
+        }
+
+        .hint {
+            margin: 12px 0 0;
+            padding: 0 2px;
+            text-align: center;
+            font-size: 11.5px;
+            line-height: 1.55;
+            color: var(--muted-2);
+        }
+
+        .card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            font-size: 11.5px;
+            color: var(--muted);
+        }
+        .card-foot a {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.16s;
+        }
+        .card-foot a:hover { color: #fff; }
+        .card-foot .mini-dot {
+            width: 6px; height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 8px var(--cyan);
+        }
+        .card-foot .mono-id { cursor: pointer; transition: color 0.16s; font-family: var(--mono); font-size: 11px; }
+        .card-foot .mono-id:hover { color: #fff; }
+
+        /* ---------- MAINTENANCE ---------- */
+        .maint {
+            padding: 30px 22px;
+            text-align: center;
+        }
+        .maint .ico { font-size: 34px; margin-bottom: 12px; }
+        .maint h2 { font-size: 20px; font-weight: 900; letter-spacing: -0.02em; color: var(--cyan-soft); margin: 0 0 8px; }
+        .maint p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+        /* ---------- SUCCESS ---------- */
+        .success {
+            position: relative;
+            border-radius: 26px;
+            padding: 26px 24px 28px;
+            background: linear-gradient(165deg, rgba(23, 29, 49, 0.9) 0%, rgba(9, 11, 22, 0.96) 100%);
+            border: 1px solid var(--line-2);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset,
+                        0 34px 70px -26px rgba(0, 0, 0, 0.95),
+                        0 0 70px -30px rgba(34, 211, 238, 0.55);
+            backdrop-filter: blur(16px) saturate(135%);
+            -webkit-backdrop-filter: blur(16px) saturate(135%);
+        }
+        .badge-ok {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 11px;
+            margin-bottom: 16px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.13);
+            border: 1px solid rgba(74, 222, 128, 0.38);
+            color: #86efac;
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+        }
+        .success h2 {
+            margin: 0 0 20px;
+            font-size: clamp(28px, 8vw, 34px);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: #fff;
+        }
+        .keybox {
+            padding: 15px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.13) 0%, rgba(13, 32, 44, 0.55) 100%);
+            border: 1px dashed rgba(34, 211, 238, 0.5);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08),
+                        0 0 30px -18px rgba(34, 211, 238, 0.8);
+            cursor: pointer;
+            font-family: var(--mono);
+            font-size: 15px;
+            line-height: 1.55;
+            color: #ccf7ff;
+            word-break: break-all;
+        }
+        .keybox .k-label { color: var(--muted); font-family: 'Inter', sans-serif; font-size: 12.5px; }
+        .keybox #result-key-text { border-bottom: 1px solid rgba(34, 211, 238, 0.6); padding-bottom: 1px; }
+        #copy-toast {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 11px;
+            border-radius: 999px;
+            background: rgba(34, 197, 94, 0.14);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #86efac;
+            transition: opacity 0.3s ease;
+        }
+        .success-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-top: 26px;
+            font-size: 11.5px;
+            color: #8b95b4;
+        }
+        .success-foot button {
+            border: 0;
+            background: none;
+            font-family: inherit;
+            font-size: 11.5px;
+            color: var(--muted);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            padding: 0;
+        }
+        .success-foot button:hover { color: #fff; }
+
+        /* ---------- MODALS ---------- */
+        .modal-layer {
+            position: fixed;
+            inset: 0;
+            z-index: 60;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(3, 5, 12, 0.74);
+            backdrop-filter: blur(9px);
+            -webkit-backdrop-filter: blur(9px);
+        }
+        #channel-notice { z-index: 80; background: rgba(3, 5, 12, 0.62); }
+
+        .notice-card {
+            width: 100%;
+            max-width: 340px;
+            padding: 24px;
+            text-align: center;
+            border-radius: 22px;
+            background: linear-gradient(165deg, rgba(30, 36, 60, 0.96) 0%, rgba(10, 13, 24, 0.98) 100%);
+            border: 1px solid rgba(34, 211, 238, 0.28);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset,
+                        0 30px 70px -24px #000,
+                        0 0 60px -30px rgba(34, 211, 238, 0.7);
+        }
+        .notice-card h3 {
+            margin: 0 0 10px;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: #fff;
+        }
+        .notice-card p {
+            margin: 0 0 18px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: #c3cbe2;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 360px;
+            padding: 22px;
+            border-radius: 22px;
+            background: linear-gradient(165deg, rgba(28, 33, 57, 0.96) 0%, rgba(10, 12, 24, 0.98) 100%);
+            border: 1px solid var(--line-2);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.1) inset,
+                        0 34px 70px -26px #000;
+        }
+        .modal-card h3 {
+            margin: 0 0 4px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+        .modal-card .modal-sub {
+            margin: 0 0 16px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: var(--muted);
+        }
+        .modal-card .field { margin-bottom: 14px; }
+        .check-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-bottom: 18px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: #c3cbe2;
+            cursor: pointer;
+        }
+        .check-row input { margin-top: 2px; accent-color: #22d3ee; }
+        .btn-row { display: flex; gap: 9px; }
+        .btn-row > * { flex: 1; }
+
+        /* ---------- ADMIN ---------- */
+        .admin-panel {
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: 24px;
+            overflow: hidden;
+            background: linear-gradient(170deg, rgba(22, 26, 44, 0.985) 0%, rgba(8, 10, 20, 0.995) 100%);
+            border: 1px solid var(--line-2);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.12) inset,
+                        0 44px 90px -30px #000,
+                        0 0 80px -40px rgba(34, 211, 238, 0.7);
+        }
+        .admin-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 15px 16px;
+            border-bottom: 1px solid var(--line);
+            background: linear-gradient(180deg, rgba(34, 211, 238, 0.09) 0%, transparent 100%);
+            flex-shrink: 0;
+        }
+        .admin-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #dff6ff;
+        }
+        .admin-title em {
+            font-style: normal;
+            font-weight: 600;
+            font-size: 10px;
+            letter-spacing: 0.02em;
+            color: var(--muted-2);
+            padding: 3px 7px;
+            border-radius: 6px;
+            border: 1px solid var(--line);
+        }
+        .pulse-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 10px var(--cyan);
+            animation: pulse 2.2s ease-in-out infinite;
+            flex-shrink: 0;
+        }
+        .link-warn {
+            border: 0;
+            background: none;
+            padding: 4px 2px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            color: #fbbf24;
+            cursor: pointer;
+        }
+        .link-warn:hover { color: #fde68a; }
+        .icon-btn {
+            width: 28px; height: 28px;
+            display: grid; place-items: center;
+            border-radius: 9px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--muted);
+            font-size: 13px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: 0.15s;
+        }
+        .icon-btn:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+
+        .admin-tabs {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            padding: 9px 11px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.015);
+            flex-shrink: 0;
+        }
+        .tab {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--muted);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 8px 3px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.15s ease;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .tab:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .tab.active {
+            color: #04222a;
+            background: linear-gradient(180deg, #9df4ff 0%, #22d3ee 100%);
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset,
+                        0 8px 18px -10px rgba(34, 211, 238, 0.95);
+        }
+
+        .admin-body {
+            padding: 13px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            scrollbar-width: thin;
+        }
+        .tab-pane { display: none; }
+        .tab-pane.active { display: flex; flex-direction: column; gap: 11px; }
+
+        .panel {
+            padding: 14px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(21, 26, 45, 0.9) 0%, rgba(12, 15, 27, 0.92) 100%);
+            border: 1px solid var(--line);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+        .panel h4 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin: 0 0 3px;
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: -0.01em;
+            color: #fff;
+        }
+        .panel h4 .num {
+            width: 19px; height: 19px;
+            flex-shrink: 0;
+            display: grid; place-items: center;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 800;
+            background: rgba(34, 211, 238, 0.15);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+            color: #7dd3fc;
+        }
+        .panel p {
+            margin: 0;
+            font-size: 11.5px;
+            line-height: 1.45;
+            color: var(--muted-2);
+        }
+        .panel-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .panel .row-gap { display: flex; gap: 7px; align-items: center; }
+        .panel .row-gap > input { flex: 1; min-width: 0; }
+
+        #btn-toggle-server {
+            width: 100%;
+            margin-top: 10px;
+            padding: 11px;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: pointer;
+            transition: 0.15s;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset;
+        }
+
+        #server-status-badge {
+            flex-shrink: 0;
+            padding: 5px 9px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+        #server-status-text { margin-top: 3px !important; }
+
+        .list-box {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            max-height: 200px;
+            overflow-y: auto;
+            padding: 7px;
+            border-radius: 12px;
+            background: rgba(4, 6, 14, 0.72);
+            border: 1px solid var(--line);
+        }
+        .cat-row, .key-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 11px;
+            background: rgba(255, 255, 255, 0.035);
+            border: 1px solid var(--line);
+        }
+        .cat-row > div, .key-row > span { min-width: 0; }
+        .cat-row .font-bold { font-size: 11.5px; }
+        .key-row span {
+            font-family: var(--mono);
+            font-size: 11px;
+            color: #a5f3fc;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .cat-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+        .chip {
+            border: 1px solid transparent;
+            border-radius: 8px;
+            padding: 5px 8px;
+            font-family: inherit;
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.15s;
+            white-space: nowrap;
+        }
+        .chip-cyan { background: rgba(34, 211, 238, 0.13); color: #7dd3fc; border-color: rgba(34, 211, 238, 0.28); }
+        .chip-cyan:hover { background: rgba(34, 211, 238, 0.24); }
+        .chip-red { background: rgba(239, 68, 68, 0.12); color: #fca5a5; border-color: rgba(239, 68, 68, 0.26); }
+        .chip-red:hover { background: rgba(239, 68, 68, 0.22); }
+        .empty { text-align: center; color: var(--muted-2); font-size: 11px; padding: 9px 0; }
+
+        .btn-mini {
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            border-radius: 10px;
+            padding: 9px 13px;
+            background: linear-gradient(180deg, #4fdcf2 0%, #16a9c3 100%);
+            color: #04212a;
+            font-family: inherit;
+            font-size: 11.5px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset,
+                        0 8px 16px -10px rgba(34, 211, 238, 0.9);
+        }
+        .btn-mini:hover { filter: brightness(1.06); }
+        .btn-mini:active { transform: translateY(1px); }
+        .btn-mini.w-full { width: 100%; }
+
+        .btn-ghost {
+            border: 1px solid var(--line-2);
+            border-radius: 10px;
+            padding: 8px 11px;
+            background: rgba(255, 255, 255, 0.05);
+            color: #dbe3f7;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .btn-ghost:hover { background: rgba(255, 255, 255, 0.11); }
+
+        .btn-danger {
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 10px;
+            padding: 8px 11px;
+            background: rgba(127, 29, 29, 0.55);
+            color: #fca5a5;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.15s;
+        }
+        .btn-danger:hover { background: rgba(153, 27, 27, 0.8); color: #fecaca; }
+
+        .rename-box {
+            margin-top: 9px;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(34, 211, 238, 0.07);
+            border: 1px solid rgba(34, 211, 238, 0.3);
+        }
+        .rename-label { margin-bottom: 7px; font-size: 10.5px; color: var(--muted); }
+        .rename-label #renaming-category-old { color: var(--cyan-soft); font-weight: 700; }
+
+        .bg-preview {
+            width: 100%;
+            height: 180px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--line-2);
+            background: #06070f;
+        }
+        .bg-preview img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* ---------- SCROLLBAR ---------- */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(11, 15, 28, 0.5); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: rgba(34, 211, 238, 0.35); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(34, 211, 238, 0.55); }
+
+        /* ---------- ANIMATIONS ---------- */
+        @keyframes floaty {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.45; transform: scale(0.85); }
+        }
+        @keyframes sheen {
+            0%, 72% { transform: translateX(-60%); }
+            86%, 100% { transform: translateX(60%); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 420px) {
+            .shell { padding: 16px 13px 40px; }
+            .card { padding: 17px; border-radius: 22px; }
+            .card h2 { font-size: 21px; }
+            .stat-val { padding: 10px 8px; }
+            .stat-val b { font-size: 13px; }
+            .stat-val em { font-size: 9.5px; }
+            .admin-tabs { grid-template-columns: repeat(2, 1fr); }
+            .tab { font-size: 10.5px; padding: 8px 6px; }
+            .admin-panel { max-height: 92vh; }
+            .keybox { font-size: 13.5px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="scene3d"></canvas>
+    <div id="bg-overlay"></div>
+
+    <div class="shell">
+
+        <!-- ============ BẢO TRÌ ============ -->
+        <div id="view-maintenance" class="hidden card maint">
+            <div class="ico">🛠️</div>
+            <h2>SERVER ĐANG BẢO TRÌ</h2>
+            <p>Hệ thống đang bảo trì và sẽ sớm hoạt động trở lại. Vui lòng quay lại sau!</p>
+        </div>
+
+        <!-- ============ MÀN HÌNH 1: GET KEY ============ -->
+        <div id="view-home">
+            <div class="brand">
+                <a href="https://t.me/luxyffshare" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:11px;text-decoration:none">
+                    <span class="brand-icon">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21.944 4.668a1.2 1.2 0 0 0-1.26-.195L2.79 11.356c-.89.342-.868 1.61.033 1.92l4.46 1.56 1.71 5.47c.244.78 1.227 1.03 1.816.46l2.534-2.448 4.865 3.57c.64.47 1.545.12 1.715-.65L22.46 6.01c.135-.61-.08-1.1-.516-1.342ZM9.42 14.37l8.63-7.66c.16-.14.37.07.23.23l-7.12 8.76-.28 3.22-1.46-5.31Z"/>
+                        </svg>
+                    </span>
+                    <span class="brand-name">Jinnycheat</span>
+                </a>
+            </div>
+
+            <div onclick="openAdminLogin()" class="eyebrow">
+                <span class="dot"></span>
+                <span>GETKEY MIỄN PHÍ</span>
+            </div>
+
+            <h1 class="hero">
+                <span class="line1">Jinny Cheat</span>
+                <span class="line2">Ghet Ket</span>
+            </h1>
+
+            <div class="card" data-tilt="5">
+                <div class="kicker">JINNY CHEAT GHET KET</div>
+                <h2>Nhận key miễn phí</h2>
+                <p class="sub">Giới hạn 2 lượt mỗi 24 giờ cho mỗi người.</p>
+
+                <!-- CHỌN KHO / GÓI KEY -->
+                <div class="field">
+                    <label class="label" for="package-select">CHỌN KHO / GÓI KEY</label>
+                    <div class="select-wrapper">
+                        <select id="package-select" onchange="onPackageChange()" class="ctl">
+                            <option value="">REXXZ CHEAT • đang tải...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- NHÀ CUNG CẤP VƯỢT LINK -->
+                <div class="field">
+                    <label class="label">NHÀ CUNG CẤP VƯỢT LINK</label>
+                    <div class="provider">
+                        <b><span style="font-size:15px">⚡</span> SiteTop.one</b>
+                        <span>Tự động chuyển chặng theo từng gói key</span>
+                    </div>
+                </div>
+
+                <!-- 3 CỘT THÔNG SỐ -->
+                <div class="stats">
+                    <div>
+                        <div class="stat-label">LƯỢT GET</div>
+                        <div class="stat-val"><b>2</b><em>lần/24h</em></div>
+                    </div>
+                    <div>
+                        <div class="stat-label">THỜI HẠN</div>
+                        <div class="stat-val"><b>1 Day</b></div>
+                    </div>
+                    <div>
+                        <div class="stat-label">CẤP KEY</div>
+                        <div class="stat-val"><b>FREE</b></div>
+                    </div>
+                </div>
+
+                <!-- LƯỢT & ĐẾM NGƯỢC -->
+                <div class="quota">
+                    <div class="quota-top">
+                        Đã dùng <b id="used-count-display">0</b>/2 lượt • Còn <b id="rem-count-display">2</b> lượt
+                    </div>
+                    <div id="cooldown-status-text">Đang kiểm tra lượt &amp; chống fake IP...</div>
+                </div>
+
+                <button onclick="redirectToSitetop()" id="btn-get" class="btn-primary">
+                    <span id="btn-get-label">Get key tiếp</span>
+                    <span id="btn-get-arrow" style="font-size:18px;line-height:1">→</span>
+                </button>
+
+                <p class="hint">• Chỉ tính lượt và trừ kho sau khi vượt SiteTop thành công và quay lại đúng phiên.</p>
+
+                <div class="card-foot">
+                    <a href="https://t.me/luxyffshare" target="_blank" rel="noopener noreferrer">
+                        <span class="mini-dot"></span>
+                        <span>Telegram @luxyffshare</span>
+                    </a>
+                    <span onclick="openAdminLogin()" class="mono-id">@huybuwin</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ MÀN HÌNH 2: NHẬN KEY ============ -->
+        <div id="view-success" class="hidden success">
+            <div class="badge-ok"><span class="dot" style="width:5px;height:5px"></span> ACTIVE KEY</div>
+
+            <h2>
+                <span style="display:block">Activation</span>
+                <span style="display:block">successful!</span>
+            </h2>
+
+            <div onclick="copyKey()" title="Bấm để sao chép key" class="keybox">
+                <span class="k-label">Your license is: </span>
+                <span id="result-key-text"></span>
+                <input type="text" id="result-key" readonly class="sr-only" style="position:absolute;left:-9999px;opacity:0">
+            </div>
+
+            <p id="copy-toast" class="opacity-0">✓ Đã tự động sao chép key vào bộ nhớ tạm!</p>
+
+            <div class="success-foot">
+                <button onclick="resetPage()">← Quay lại</button>
+                <span>© Jinnycheat 2021 - 2026</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ============ THÔNG BÁO KÊNH TELEGRAM ============ -->
+    <div id="channel-notice" class="modal-layer">
+        <div class="notice-card">
+            <h3>THÔNG BÁO</h3>
+            <p>Tham gia kênh để nhận thông báo up key và share key free</p>
+            <button type="button" onclick="closeChannelNotice()" class="btn-primary" style="padding:13px;font-size:14px">Đóng</button>
+        </div>
+    </div>
+
+    <!-- ============ MODAL ĐĂNG NHẬP ADMIN ============ -->
+    <div id="modal-admin-login" class="modal-layer hidden">
+        <div class="modal-card">
+            <h3>Đăng Nhập Admin</h3>
+            <p class="modal-sub">Nhập mật khẩu quản trị hệ thống để tiếp tục.</p>
+
+            <div class="field">
+                <input type="password" id="admin-pass-input" placeholder="Mật khẩu quản trị..." class="ctl" style="padding-right:15px">
+            </div>
+
+            <label class="check-row">
+                <input type="checkbox" id="remember-pass" checked disabled>
+                <span>Lưu đăng nhập đến khi đăng xuất hoặc đổi mật khẩu</span>
+            </label>
+
+            <div class="btn-row">
+                <button onclick="submitAdminLogin()" class="btn-primary" style="padding:13px;font-size:14px">Truy cập</button>
+                <button onclick="closeAdminLogin()" class="btn-ghost" style="padding:13px;font-size:14px">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ BẢNG ĐIỀU KHIỂN ADMIN ============ -->
+    <div id="modal-admin-dashboard" class="modal-layer hidden">
+        <div class="admin-panel">
+            <div class="admin-head">
+                <div class="admin-title">
+                    <span class="pulse-dot"></span>
+                    <span>Quản Trị Hệ Thống</span>
+                    <em>Firebase Sync</em>
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                    <button onclick="adminLogout()" class="link-warn">Đăng xuất</button>
+                    <button onclick="closeAdminDashboard()" class="icon-btn" aria-label="Đóng">✕</button>
+                </div>
+            </div>
+
+            <div class="admin-tabs">
+                <button type="button" class="tab active" onclick="switchAdminTab('cat', this)">Mục &amp; Key</button>
+                <button type="button" class="tab" onclick="switchAdminTab('stock', this)">Kho key</button>
+                <button type="button" class="tab" onclick="switchAdminTab('sys', this)">Hệ thống</button>
+                <button type="button" class="tab" onclick="switchAdminTab('look', this)">Bảo mật &amp; Nền</button>
+            </div>
+
+            <div class="admin-body">
+
+                <!-- TAB 1: MỤC & KEY -->
+                <div class="tab-pane active" data-pane="cat">
+
+                    <div id="panel-category-detail" class="panel">
+                        <h4><span class="num">1</span> Chi tiết mục (<span id="category-count">0</span>)</h4>
+                        <p>Thêm mục, sửa tên mục hoặc xóa mục.</p>
+
+                        <div id="category-list-container" class="list-box" style="margin-top:10px"></div>
+
+                        <div class="row-gap" style="margin-top:9px">
+                            <input type="text" id="input-new-category-name" class="ctl sm" placeholder="Tên mục mới (VD: VIP CHEAT)...">
+                            <button type="button" onclick="addNewCategory()" class="btn-mini">Thêm mục</button>
+                        </div>
+
+                        <div id="rename-category-box" class="hidden rename-box">
+                            <div class="rename-label">Đang sửa tên mục: <span id="renaming-category-old"></span></div>
+                            <div class="row-gap">
+                                <input type="text" id="input-rename-category" class="ctl sm" placeholder="Nhập tên mới...">
+                                <button type="button" onclick="saveRenameCategory()" class="btn-mini">Lưu tên</button>
+                                <button type="button" onclick="cancelRenameCategory()" class="btn-ghost">Hủy</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="panel-add-key" class="panel">
+                        <h4><span class="num">2</span> Thêm key</h4>
+                        <p>Chọn mục có sẵn rồi thêm key vào mục đó.</p>
+
+                        <div class="field" style="margin-top:10px;margin-bottom:10px">
+                            <label class="label">CHỌN MỤC ĐỂ THÊM KEY</label>
+                            <div class="select-wrapper">
+                                <select id="admin-addkey-category-select" onchange="onAdminCategoryChange()" class="ctl sm"></select>
+                            </div>
+                        </div>
+
+                        <div class="field" style="margin-bottom:10px">
+                            <label class="label">DANH SÁCH KEY (MỖI DÒNG 1 KEY)</label>
+                            <textarea id="input-new-keys" rows="3" class="ctl sm" placeholder="24H-NTH-PU4YHDBYU-YM&#10;REXXZ-YYYY-YYYY"></textarea>
+                        </div>
+
+                        <button type="button" onclick="addNewKeys()" class="btn-mini w-full">Thêm Vào Kho</button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: KHO KEY -->
+                <div class="tab-pane" data-pane="stock">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div style="min-width:0">
+                                <h4><span class="num">3</span> Kho Key Hiện Tại (<span id="key-count">0</span>)</h4>
+                                <p>Mục xem: <span id="viewing-category-label" class="ocean-text" style="font-weight:700"></span></p>
+                            </div>
+                            <div class="row-gap" style="flex-shrink:0">
+                                <button type="button" onclick="syncFromServer()" class="btn-ghost">Làm mới</button>
+                                <button type="button" onclick="clearAllKeys()" class="btn-danger">Xóa tất cả</button>
+                            </div>
+                        </div>
+
+                        <div id="key-list-container" class="list-box" style="margin-top:10px"></div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: HỆ THỐNG -->
+                <div class="tab-pane" data-pane="sys">
+                    <div class="panel">
+                        <div class="panel-head">
+                            <div style="min-width:0">
+                                <h4><span class="num">4</span> Đóng / Mở Server bảo trì</h4>
+                                <p id="server-status-text">Trạng thái: TẮT • Server đang hoạt động</p>
+                            </div>
+                            <span id="server-status-badge">TẮT</span>
+                        </div>
+                        <button type="button" onclick="toggleServerStatus()" id="btn-toggle-server">BẬT bảo trì</button>
+                    </div>
+
+                    <div class="panel">
+                        <h4><span class="num">5</span> Test trang đích</h4>
+                        <p>Mở giao diện nhận key thử với key giả lập, không lấy key trong kho và không cộng lượt.</p>
+                        <button type="button" onclick="testDestinationPage()" class="btn-mini w-full" style="margin-top:10px">Test trang đích</button>
+                    </div>
+                </div>
+
+                <!-- TAB 4: BẢO MẬT & NỀN -->
+                <div class="tab-pane" data-pane="look">
+                    <div class="panel">
+                        <h4><span class="num">6</span> Đổi mật khẩu Admin</h4>
+                        <p>Mật khẩu mới được đồng bộ lên Firebase và vô hiệu hóa phiên cũ.</p>
+
+                        <div class="field" style="margin-top:10px;margin-bottom:8px">
+                            <input type="password" id="admin-new-pass" autocomplete="new-password" placeholder="Mật khẩu mới..." class="ctl sm" style="padding-right:12px">
+                        </div>
+                        <div class="field" style="margin-bottom:10px">
+                            <input type="password" id="admin-confirm-pass" autocomplete="new-password" placeholder="Nhập lại mật khẩu mới..." class="ctl sm" style="padding-right:12px">
+                        </div>
+
+                        <button type="button" onclick="changeAdminPassword()" class="btn-mini w-full">Lưu mật khẩu mới</button>
+                    </div>
+
+                    <div class="panel">
+                        <h4><span class="num">7</span> Thay Đổi Ảnh Nền Web</h4>
+                        <p>Chọn ảnh từ album để đồng bộ toàn màn hình cho tất cả người dùng.</p>
+
+                        <input type="file" id="bg-file-input" accept="image/*" class="hidden" onchange="handleBgFileSelect(event)">
+
+                        <div class="row-gap" style="margin-top:10px">
+                            <button type="button" onclick="document.getElementById('bg-file-input').click()" class="btn-mini" style="flex:1">Chọn Ảnh Từ Album</button>
+                            <button type="button" onclick="resetDefaultBackground()" class="btn-ghost" style="flex:1">Nền Mặc Định</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ MODAL XÁC NHẬN ẢNH NỀN ============ -->
+    <div id="modal-bg-confirm" class="modal-layer hidden" style="z-index:70">
+        <div class="modal-card" style="text-align:center">
+            <h3>Xác Nhận Ảnh Nền</h3>
+            <p class="modal-sub">Ảnh này sẽ hiển thị toàn màn hình cho tất cả người dùng.</p>
+
+            <div class="bg-preview">
+                <img id="bg-preview-img" src="" alt="Xem trước ảnh nền">
+            </div>
+
+            <div class="btn-row">
+                <button type="button" onclick="confirmNewBackground()" class="btn-primary" style="padding:13px;font-size:14px">Xác nhận</button>
+                <button type="button" onclick="cancelNewBackground()" class="btn-ghost" style="padding:13px;font-size:14px;color:#fca5a5;border-color:rgba(239,68,68,.35)">Hủy</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+
+        // --- 1. CẤU HÌNH FIREBASE REALTIME DATABASE & SITETOP ---
+        const FIREBASE_DB_URL = "https://ghetkey-default-rtdb.asia-southeast1.firebasedatabase.app";
+        const SITETOP_API_TOKEN = "e3qjVO7bLoDzRfEWRNuZaVBE";
+        const FALLBACK_DOMAIN = "https://ghetkey.jinnycheat.workers.dev/";
+        const TIMEOUT_SECONDS = 350;
+        const MAX_DAILY_USES = 2;
+        const WINDOW_24H_MS = 24 * 60 * 60 * 1000;
+
+        // --- 2. BẢO MẬT CHỐNG DEBUG / F12 ---
+        (function() {
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            document.addEventListener('contextmenu', e => e.preventDefault());
+        })();
+
+        let tempBgBase64 = null;
+        let cachedCategories = [];
+        let selectedUserCatId = null;
+        let selectedAdminCatId = null;
+        let renamingCategoryId = null;
+        let isServerClosed = false;
+        let currentBackground = "";
+        let clientDeviceId = "";
+        let detectedPublicIP = "";
+        let quotaRecord = { count: 0, cycleStart: 0, lastIp: "" };
+        let cooldownNotified = false;
+        let countdownTimer = null;
+        let adminSessionVersion = 0;
+        let adminVersionTimer = null;
+        let pendingDestinationSession = null;
+        let isTestDestination = false;
+
+        // --- 3. QUẢN TRỊ ADMIN ---
+        const ADMIN_PASS_PLAIN = "huydz123";
+
+        async function getAdminConfig() {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/admin_config.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return await res.json() || {};
+            } catch (e) {
+                console.error('Không đọc được cấu hình Admin:', e);
+                return {};
+            }
+        }
+
+        async function openAdminLogin() {
+            const savedVersion = localStorage.getItem('admin_session_version');
+            const savedLogin = localStorage.getItem('admin_logged_in') === 'true';
+            if (savedLogin && savedVersion !== null) {
+                const config = await getAdminConfig();
+                const remoteVersion = Number(config.session_version || 0);
+                if (Number(savedVersion) === remoteVersion) {
+                    adminSessionVersion = remoteVersion;
+                    openAdminDashboard();
+                    return;
+                }
+                adminLogout(false);
+            }
+            document.getElementById('modal-admin-login').classList.remove('hidden');
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('modal-admin-login').classList.add('hidden');
+            document.getElementById('admin-pass-input').value = "";
+        }
+
+        async function submitAdminLogin() {
+            const pass = document.getElementById('admin-pass-input').value;
+            const config = await getAdminConfig();
+            const expectedPass = config.password || ADMIN_PASS_PLAIN;
+            if (pass === expectedPass) {
+                adminSessionVersion = Number(config.session_version || 0);
+                localStorage.setItem('admin_logged_in', 'true');
+                localStorage.setItem('admin_session_version', String(adminSessionVersion));
+                closeAdminLogin();
+                openAdminDashboard();
+            } else {
+                alert("Mật khẩu quản trị không chính xác!");
+            }
+        }
+
+        function adminLogout(closeDashboard = true) {
+            localStorage.removeItem('admin_logged_in');
+            localStorage.removeItem('admin_session_version');
+            if (closeDashboard) closeAdminDashboard();
+            if (adminVersionTimer) clearInterval(adminVersionTimer);
+            adminVersionTimer = null;
+        }
+
+        async function verifyAdminSession() {
+            if (localStorage.getItem('admin_logged_in') !== 'true') {
+                adminLogout();
+                return false;
+            }
+            const config = await getAdminConfig();
+            const remoteVersion = Number(config.session_version || 0);
+            if (remoteVersion !== adminSessionVersion || Number(localStorage.getItem('admin_session_version')) !== remoteVersion) {
+                adminLogout();
+                alert('Phiên Admin đã hết hiệu lực. Vui lòng đăng nhập bằng mật khẩu mới.');
+                return false;
+            }
+            return true;
+        }
+
+        async function changeAdminPassword() {
+            if (!(await verifyAdminSession())) return;
+            const nextPass = document.getElementById('admin-new-pass').value;
+            const confirmPass = document.getElementById('admin-confirm-pass').value;
+            if (!nextPass || nextPass.length < 6) {
+                alert('Mật khẩu mới phải có ít nhất 6 ký tự.');
+                return;
+            }
+            if (nextPass !== confirmPass) {
+                alert('Mật khẩu xác nhận không khớp.');
+                return;
+            }
+            const config = await getAdminConfig();
+            const nextVersion = Number(config.session_version || 0) + 1;
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/admin_config.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ password: nextPass, session_version: nextVersion, updated_at: Date.now() })
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                adminSessionVersion = nextVersion;
+                localStorage.setItem('admin_logged_in', 'true');
+                localStorage.setItem('admin_session_version', String(nextVersion));
+                document.getElementById('admin-new-pass').value = '';
+                document.getElementById('admin-confirm-pass').value = '';
+                alert('Đổi mật khẩu thành công. Các phiên đăng nhập bằng mật khẩu cũ đã bị vô hiệu hóa.');
+            } catch (e) {
+                console.error(e);
+                alert('Không thể lưu mật khẩu lên Firebase. Kiểm tra quyền đọc/ghi Firebase.');
+            }
+        }
+
+        function toggleAdminPanel(panelId) {
+            const panel = document.getElementById(panelId);
+            const arrow = document.getElementById('arrow-' + panelId);
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            if (arrow) {
+                arrow.innerText = panel.classList.contains('hidden') ? '▶' : '▼';
+            }
+        }
+
+        // --- 4. CHỐNG FAKE IP & QUOTA 2 LẦN / 24H ---
+        function getDeviceFingerprint() {
+            if (clientDeviceId) return clientDeviceId;
+            let saved = localStorage.getItem('_jc_dev_fp');
+            if (!saved) {
+                const raw = [
+                    navigator.userAgent || '',
+                    navigator.language || '',
+                    screen.width || 0,
+                    screen.height || 0,
+                    screen.colorDepth || 0,
+                    Intl.DateTimeFormat().resolvedOptions().timeZone || '',
+                    Math.random().toString(36).slice(2, 10)
+                ].join('|');
+                let hash = 0;
+                for (let i = 0; i < raw.length; i++) {
+                    hash = ((hash << 5) - hash) + raw.charCodeAt(i);
+                    hash |= 0;
+                }
+                saved = 'fp_' + Math.abs(hash).toString(36);
+                localStorage.setItem('_jc_dev_fp', saved);
+            }
+            clientDeviceId = saved;
+            return saved;
+        }
+
+        function sanitizeKey(str) {
+            return String(str || '').replace(/[.#$/\[\]]/g, '_');
+        }
+
+        async function detectClientNetwork() {
+            getDeviceFingerprint();
+            const ipEndpoints = [
+                'https://api.ipify.org?format=json',
+                'https://api64.ipify.org?format=json',
+                'https://ipapi.co/json/'
+            ];
+            for (const url of ipEndpoints) {
+                try {
+                    const controller = new AbortController();
+                    const timer = setTimeout(() => controller.abort(), 3500);
+                    const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+                    clearTimeout(timer);
+                    if (!res.ok) continue;
+                    const json = await res.json();
+                    const ipVal = json && (json.ip || json.query);
+                    if (ipVal) {
+                        detectedPublicIP = String(ipVal).trim();
+                        break;
+                    }
+                } catch (e) {}
+            }
+        }
+
+        function normalizeQuota(raw) {
+            const now = Date.now();
+            if (!raw || !raw.cycleStart || (now - Number(raw.cycleStart)) >= WINDOW_24H_MS) {
+                return { count: 0, cycleStart: 0, lastIp: detectedPublicIP || '' };
+            }
+            return {
+                count: Math.min(MAX_DAILY_USES, Math.max(0, Number(raw.count) || 0)),
+                cycleStart: Number(raw.cycleStart) || 0,
+                lastIp: String(raw.lastIp || '')
+            };
+        }
+
+        async function loadAndSyncQuota() {
+            if (await hasValidAdminSession()) {
+                quotaRecord = { count: 0, cycleStart: 0, lastIp: '' };
+                renderQuotaCountdown();
+                return;
+            }
+            const fpKey = sanitizeKey(getDeviceFingerprint());
+            const ipKey = detectedPublicIP ? sanitizeKey(detectedPublicIP) : '';
+            const now = Date.now();
+
+            const localFpRaw = JSON.parse(localStorage.getItem('_jc_q_' + fpKey) || 'null');
+            const localIpRaw = ipKey ? JSON.parse(localStorage.getItem('_jc_q_' + ipKey) || 'null') : null;
+
+            let remoteFpRaw = null;
+            let remoteIpRaw = null;
+
+            try {
+                const resFp = await fetch(`${FIREBASE_DB_URL}/quotas/${encodeURIComponent(fpKey)}.json`);
+                if (resFp.ok) remoteFpRaw = await resFp.json();
+            } catch (e) {}
+
+            if (ipKey) {
+                try {
+                    const resIp = await fetch(`${FIREBASE_DB_URL}/quotas/${encodeURIComponent(ipKey)}.json`);
+                    if (resIp.ok) remoteIpRaw = await resIp.json();
+                } catch (e) {}
+            }
+
+            const candidates = [localFpRaw, localIpRaw, remoteFpRaw, remoteIpRaw]
+                .map(normalizeQuota)
+                .filter(q => q.cycleStart > 0 && (now - q.cycleStart) < WINDOW_24H_MS);
+
+            if (candidates.length === 0) {
+                quotaRecord = { count: 0, cycleStart: 0, lastIp: detectedPublicIP || '' };
+            } else {
+                const earliestCycle = Math.min(...candidates.map(q => q.cycleStart));
+                const maxCount = Math.max(...candidates.map(q => q.count));
+                quotaRecord = {
+                    count: Math.min(MAX_DAILY_USES, maxCount),
+                    cycleStart: earliestCycle,
+                    lastIp: detectedPublicIP || candidates[0].lastIp || ''
+                };
+            }
+
+            // Chặn đổi IP/VPN giữa chu kỳ 24h để chống fake IP
+            if (quotaRecord.cycleStart > 0 && (now - quotaRecord.cycleStart) < WINDOW_24H_MS) {
+                if (quotaRecord.lastIp && detectedPublicIP && quotaRecord.lastIp !== detectedPublicIP) {
+                    quotaRecord.count = MAX_DAILY_USES;
+                }
+            }
+
+            persistQuotaLocalAndRemote();
+            renderQuotaCountdown();
+        }
+
+        function persistQuotaLocalAndRemote() {
+            const fpKey = sanitizeKey(getDeviceFingerprint());
+            const ipKey = detectedPublicIP ? sanitizeKey(detectedPublicIP) : '';
+            const payload = {
+                count: quotaRecord.count,
+                cycleStart: quotaRecord.cycleStart,
+                lastIp: detectedPublicIP || quotaRecord.lastIp || '',
+                updatedAt: Date.now()
+            };
+
+            localStorage.setItem('_jc_q_' + fpKey, JSON.stringify(payload));
+            if (ipKey) {
+                localStorage.setItem('_jc_q_' + ipKey, JSON.stringify(payload));
+            }
+
+            fetch(`${FIREBASE_DB_URL}/quotas/${encodeURIComponent(fpKey)}.json`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(() => {});
+
+            if (ipKey) {
+                fetch(`${FIREBASE_DB_URL}/quotas/${encodeURIComponent(ipKey)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            }
+        }
+
+        function consumeOneQuota() {
+            if (localStorage.getItem('admin_logged_in') === 'true') return;
+            const now = Date.now();
+            if (!quotaRecord.cycleStart || (now - quotaRecord.cycleStart) >= WINDOW_24H_MS) {
+                quotaRecord = {
+                    count: 1,
+                    cycleStart: now,
+                    lastIp: detectedPublicIP || ''
+                };
+            } else {
+                quotaRecord.count = Math.min(MAX_DAILY_USES, (quotaRecord.count || 0) + 1);
+                if (detectedPublicIP && !quotaRecord.lastIp) {
+                    quotaRecord.lastIp = detectedPublicIP;
+                }
+            }
+            cooldownNotified = false;
+            persistQuotaLocalAndRemote();
+            renderQuotaCountdown();
+        }
+
+        function formatRemainingHMS(ms) {
+            const totalSec = Math.max(0, Math.floor(ms / 1000));
+            const h = Math.floor(totalSec / 3600);
+            const m = Math.floor((totalSec % 3600) / 60);
+            const s = totalSec % 60;
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(h)}:${pad(m)}:${pad(s)}`;
+        }
+
+        function renderQuotaCountdown() {
+            const isAdmin = localStorage.getItem('admin_logged_in') === 'true';
+            if (isAdmin) {
+                const usedEl = document.getElementById('used-count-display');
+                const remEl = document.getElementById('rem-count-display');
+                const cdEl = document.getElementById('cooldown-status-text');
+                const btnGet = document.getElementById('btn-get');
+                const btnLabel = document.getElementById('btn-get-label');
+                const btnArrow = document.getElementById('btn-get-arrow');
+                if (usedEl) usedEl.innerText = '0';
+                if (remEl) remEl.innerText = '∞';
+                if (cdEl) cdEl.innerText = 'Đã đăng nhập Admin • Miễn giới hạn 24h và kiểm tra IP.';
+                if (btnGet) btnGet.disabled = false;
+                if (btnLabel) btnLabel.innerText = 'Get key tiếp';
+                if (btnArrow) btnArrow.classList.remove('hidden');
+                return;
+            }
+            const now = Date.now();
+            const isExpired = quotaRecord.cycleStart > 0 && (now - quotaRecord.cycleStart) >= WINDOW_24H_MS;
+
+            if (isExpired) {
+                quotaRecord = { count: 0, cycleStart: 0, lastIp: detectedPublicIP || '' };
+                persistQuotaLocalAndRemote();
+                if (!cooldownNotified) {
+                    cooldownNotified = true;
+                    alert("✓ Đã hết 24 giờ! Lượt Get key của bạn đã được làm mới lại (2/2 lượt).");
+                }
+            }
+
+            const used = quotaRecord.count || 0;
+            const rem = Math.max(0, MAX_DAILY_USES - used);
+            const usedEl = document.getElementById('used-count-display');
+            const remEl = document.getElementById('rem-count-display');
+            const cdEl = document.getElementById('cooldown-status-text');
+            const btnGet = document.getElementById('btn-get');
+            const btnLabel = document.getElementById('btn-get-label');
+            const btnArrow = document.getElementById('btn-get-arrow');
+
+            if (usedEl) usedEl.innerText = String(used);
+            if (remEl) remEl.innerText = String(rem);
+
+            if (quotaRecord.cycleStart > 0 && rem === 0) {
+                const leftMs = Math.max(0, WINDOW_24H_MS - (now - quotaRecord.cycleStart));
+                const hms = formatRemainingHMS(leftMs);
+                const h = Math.floor(leftMs / 3600000);
+                const m = Math.floor((leftMs % 3600000) / 60000);
+                const s = Math.floor((leftMs % 60000) / 1000);
+                if (cdEl) {
+                    cdEl.className = "font-mono-ip text-[12.5px] text-amber-300 font-semibold leading-snug";
+                    cdEl.innerText = `Hết lượt! Còn ${h} giờ ${m} phút ${s} giây (${hms}) nữa để get tiếp.`;
+                }
+                if (btnGet) btnGet.disabled = true;
+                if (btnLabel) btnLabel.innerText = `Hết lượt • ${hms}`;
+                if (btnArrow) btnArrow.classList.add('hidden');
+            } else {
+                if (cdEl) {
+                    cdEl.className = "font-mono-ip text-[12.5px] ocean-text leading-snug";
+                    cdEl.innerText = `Sẵn sàng nhận key • Đã bật chống fake IP (2 lượt/24h).`;
+                }
+                if (btnGet) btnGet.disabled = false;
+                if (btnLabel) btnLabel.innerText = "Get key tiếp";
+                if (btnArrow) btnArrow.classList.remove('hidden');
+            }
+        }
+
+        // --- 5. ĐỒNG BỘ FIREBASE REALTIME DATABASE ---
+        function normalizeCategories(rawCats) {
+            if (Array.isArray(rawCats) && rawCats.length > 0) {
+                return rawCats.map((c, idx) => ({
+                    id: String(c.id || ('cat_' + idx + '_' + Math.random().toString(36).slice(2, 6))),
+                    name: String(c.name || ('Mục ' + (idx + 1))),
+                    keys: Array.isArray(c.keys) ? c.keys.map(k => String(k)) : []
+                }));
+            }
+            return [{
+                id: 'cat_default',
+                name: 'REXXZ CHEAT',
+                keys: []
+            }];
+        }
+
+        function getActiveAdminCategory() {
+            if (!cachedCategories.length) return null;
+            let found = cachedCategories.find(c => c.id === selectedAdminCatId);
+            if (!found) {
+                found = cachedCategories[0];
+                selectedAdminCatId = found.id;
+            }
+            return found;
+        }
+
+        function getActiveUserCategory() {
+            if (!cachedCategories.length) return null;
+            let found = cachedCategories.find(c => c.id === selectedUserCatId);
+            if (!found) {
+                found = cachedCategories[0];
+                selectedUserCatId = found.id;
+            }
+            return found;
+        }
+
+        const CIPHER_PREFIX = "JC_ENC_";
+        function encodeSession(obj) {
+            const raw = JSON.stringify(obj);
+            const shifted = raw.split('').map(c => String.fromCharCode(c.charCodeAt(0) + 5)).join('');
+            return CIPHER_PREFIX + btoa(unescape(encodeURIComponent(shifted)));
+        }
+
+        function decodeSession(cipherStr) {
+            if (!cipherStr || !cipherStr.startsWith(CIPHER_PREFIX)) return null;
+            try {
+                const b64 = cipherStr.replace(CIPHER_PREFIX, '');
+                const shifted = decodeURIComponent(escape(atob(b64)));
+                const raw = shifted.split('').map(c => String.fromCharCode(c.charCodeAt(0) - 5)).join('');
+                return JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function randomSessionCode() {
+            const bytes = new Uint8Array(16);
+            if (window.crypto && window.crypto.getRandomValues) {
+                window.crypto.getRandomValues(bytes);
+                return Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return Date.now().toString(36) + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2);
+        }
+
+        function closeChannelNotice() {
+            const notice = document.getElementById('channel-notice');
+            if (notice) notice.classList.add('hidden');
+            window.open('https://t.me/luxyffshare', '_blank', 'noopener,noreferrer');
+        }
+
+        async function testDestinationPage() {
+            const testCode = randomSessionCode();
+            const target = new URL(getCurrentBaseUrl(), window.location.href);
+            target.hash = 'key=' + testCode;
+            target.searchParams.set('test_destination', '1');
+            window.open(target.toString(), '_blank', 'noopener,noreferrer');
+        }
+
+        function getCurrentBaseUrl() {
+            // Luôn dùng domain chính thức để SiteTop không trả về Worker cũ/sai host.
+            return FALLBACK_DOMAIN;
+        }
+
+        async function hasValidAdminSession() {
+            if (localStorage.getItem('admin_logged_in') !== 'true') return false;
+            const savedVersion = localStorage.getItem('admin_session_version');
+            if (savedVersion === null) return false;
+            const config = await getAdminConfig();
+            const remoteVersion = Number(config.session_version || 0);
+            if (Number(savedVersion) !== remoteVersion) {
+                adminLogout(false);
+                return false;
+            }
+            adminSessionVersion = remoteVersion;
+            return true;
+        }
+
+        function updateStockDropdownUI() {
+            const selectEl = document.getElementById('package-select');
+            if (!selectEl) return;
+            const activeUser = getActiveUserCategory();
+            selectEl.innerHTML = "";
+            cachedCategories.forEach(cat => {
+                const opt = document.createElement('option');
+                opt.value = cat.id;
+                const count = Array.isArray(cat.keys) ? cat.keys.length : 0;
+                opt.innerText = count > 0 ? `${cat.name} • còn ${count} key` : `${cat.name} • hết key`;
+                if (activeUser && activeUser.id === cat.id) {
+                    opt.selected = true;
+                }
+                selectEl.appendChild(opt);
+            });
+        }
+
+        function onPackageChange() {
+            const selectEl = document.getElementById('package-select');
+            if (selectEl) {
+                selectedUserCatId = selectEl.value;
+            }
+        }
+
+        function renderAdminCategoryControls() {
+            const catCountEl = document.getElementById('category-count');
+            if (catCountEl) catCountEl.innerText = String(cachedCategories.length);
+
+            const listEl = document.getElementById('category-list-container');
+            if (listEl) {
+                listEl.innerHTML = "";
+                cachedCategories.forEach(cat => {
+                    const count = Array.isArray(cat.keys) ? cat.keys.length : 0;
+                    const row = document.createElement('div');
+                    row.className = "cat-row";
+                    row.innerHTML = `
+                        <div class="truncate">
+                            <span class="font-bold text-white">${escapeHtml(cat.name)}</span>
+                            <span class="text-[#9ca3af] ml-1.5">(${count} key)</span>
+                        </div>
+                        <div class="cat-actions">
+                            <button type="button" onclick="startRenameCategory('${cat.id}')" class="chip chip-cyan">
+                                Sửa tên mục
+                            </button>
+                            <button type="button" onclick="deleteCategory('${cat.id}')" class="chip chip-red">
+                                Xóa mục
+                            </button>
+                        </div>
+                    `;
+                    listEl.appendChild(row);
+                });
+            }
+
+            const adminCatSelect = document.getElementById('admin-addkey-category-select');
+            const activeAdmin = getActiveAdminCategory();
+            if (adminCatSelect) {
+                adminCatSelect.innerHTML = "";
+                cachedCategories.forEach(cat => {
+                    const count = Array.isArray(cat.keys) ? cat.keys.length : 0;
+                    const opt = document.createElement('option');
+                    opt.value = cat.id;
+                    opt.innerText = `${cat.name} (${count} key)`;
+                    if (activeAdmin && activeAdmin.id === cat.id) {
+                        opt.selected = true;
+                    }
+                    adminCatSelect.appendChild(opt);
+                });
+            }
+
+            const viewingLabel = document.getElementById('viewing-category-label');
+            if (viewingLabel) {
+                viewingLabel.innerText = activeAdmin ? activeAdmin.name : "";
+            }
+        }
+
+        function onAdminCategoryChange() {
+            const adminCatSelect = document.getElementById('admin-addkey-category-select');
+            if (adminCatSelect) {
+                selectedAdminCatId = adminCatSelect.value;
+                renderAdminCategoryControls();
+                renderKeyList();
+            }
+        }
+
+        async function addNewCategory() {
+            const inputEl = document.getElementById('input-new-category-name');
+            const name = (inputEl ? inputEl.value : "").trim();
+            if (!name) {
+                alert("Vui lòng nhập tên mục mới!");
+                return;
+            }
+
+            await syncFromServer();
+            const newCat = {
+                id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                name: name,
+                keys: []
+            };
+            cachedCategories.push(newCat);
+            selectedAdminCatId = newCat.id;
+            selectedUserCatId = newCat.id;
+
+            const ok = await pushDataToServer({});
+            if (!ok) return;
+            if (inputEl) inputEl.value = "";
+            alert(`Đã thêm mục "${name}" thành công!`);
+        }
+
+        function startRenameCategory(catId) {
+            const target = cachedCategories.find(c => c.id === catId);
+            if (!target) return;
+            renamingCategoryId = catId;
+            document.getElementById('renaming-category-old').innerText = target.name;
+            document.getElementById('input-rename-category').value = target.name;
+            document.getElementById('rename-category-box').classList.remove('hidden');
+        }
+
+        function cancelRenameCategory() {
+            renamingCategoryId = null;
+            document.getElementById('input-rename-category').value = "";
+            document.getElementById('rename-category-box').classList.add('hidden');
+        }
+
+        async function saveRenameCategory() {
+            if (!renamingCategoryId) return;
+            const newName = (document.getElementById('input-rename-category').value || "").trim();
+            if (!newName) {
+                alert("Vui lòng nhập tên mục mới!");
+                return;
+            }
+
+            await syncFromServer();
+            const target = cachedCategories.find(c => c.id === renamingCategoryId);
+            if (!target) return;
+            target.name = newName;
+
+            const ok = await pushDataToServer({});
+            if (!ok) return;
+            cancelRenameCategory();
+            alert("Đã cập nhật tên mục thành công!");
+        }
+
+        async function deleteCategory(catId) {
+            const target = cachedCategories.find(c => c.id === catId);
+            if (!target) return;
+            if (!confirm(`Bạn có chắc muốn xóa mục "${target.name}" và toàn bộ key bên trong không?`)) {
+                return;
+            }
+
+            await syncFromServer();
+            cachedCategories = cachedCategories.filter(c => c.id !== catId);
+            if (!cachedCategories.length) {
+                cachedCategories = normalizeCategories(null);
+            }
+            if (selectedAdminCatId === catId) {
+                selectedAdminCatId = cachedCategories[0].id;
+            }
+            if (selectedUserCatId === catId) {
+                selectedUserCatId = cachedCategories[0].id;
+            }
+            if (renamingCategoryId === catId) {
+                cancelRenameCategory();
+            }
+
+            const ok = await pushDataToServer({});
+            if (!ok) return;
+            alert(`Đã xóa mục "${target.name}".`);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        async function syncFromServer() {
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/site_data.json`, { cache: 'no-store' });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+
+                if (data) {
+                    cachedCategories = normalizeCategories(data.categories);
+                    isServerClosed = !!data.server_closed;
+                    currentBackground = data.background || "";
+                    applyCustomBackground(currentBackground);
+                } else {
+                    cachedCategories = normalizeCategories(null);
+                    isServerClosed = false;
+                    currentBackground = "";
+                    applyCustomBackground("");
+                }
+
+                updateServerStatusUI();
+                const homeView = document.getElementById('view-home');
+                const maintenanceView = document.getElementById('view-maintenance');
+                if (homeView && maintenanceView && !window.location.hash.startsWith('#key=')) {
+                    homeView.classList.toggle('hidden', isServerClosed);
+                    maintenanceView.classList.toggle('hidden', !isServerClosed);
+                }
+                updateStockDropdownUI();
+                if (!document.getElementById('modal-admin-dashboard').classList.contains('hidden')) {
+                    renderAdminCategoryControls();
+                    renderKeyList();
+                }
+            } catch (e) {
+                console.error("Lỗi đồng bộ Firebase:", e);
+                if (!cachedCategories.length) {
+                    cachedCategories = normalizeCategories(null);
+                }
+                updateStockDropdownUI();
+            }
+        }
+
+        async function pushDataToServer(extraObj) {
+            const payload = {
+                categories: cachedCategories,
+                server_closed: isServerClosed,
+                background: currentBackground,
+                ...extraObj,
+                updated_at: Date.now()
+            };
+
+            try {
+                const res = await fetch(`${FIREBASE_DB_URL}/site_data.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                await syncFromServer();
+                return true;
+            } catch (e) {
+                console.error("Lỗi ghi Firebase:", e);
+                alert("Không lưu được lên Firebase! Kiểm tra lại Rules của Realtime Database (cho phép .read và .write).");
+                return false;
+            }
+        }
+
+        function applyCustomBackground(base64Str) {
+            const overlay = document.getElementById('bg-overlay');
+            if (base64Str) {
+                document.body.style.backgroundImage = `url('${base64Str}')`;
+                overlay.style.display = 'block';
+            } else {
+                document.body.style.backgroundImage = '';
+                overlay.style.display = 'none';
+            }
+        }
+
+        // --- 6. KHỞI TẠO & CHUYỂN HƯỚNG SITETOP ---
+        window.addEventListener('DOMContentLoaded', async () => {
+            await detectClientNetwork();
+            await loadAndSyncQuota();
+            await syncFromServer();
+
+            if (countdownTimer) clearInterval(countdownTimer);
+            countdownTimer = setInterval(renderQuotaCountdown, 1000);
+
+            const params = new URLSearchParams(window.location.search);
+            const hashParams = new URLSearchParams((window.location.hash || '').replace(/^#/, ''));
+            const returnCode = hashParams.get('key');
+            const isTest = params.get('test_destination') === '1';
+            if (isTest) {
+                showKeyScreen('keytesst');
+                return;
+            }
+
+            if (returnCode) {
+                const pending = JSON.parse(localStorage.getItem('_jc_pending_sitetop') || 'null');
+                if (pending && pending.code === returnCode && pending.createdAt && (Date.now() - Number(pending.createdAt)) <= 24 * 60 * 60 * 1000) {
+                    await completeSitetopReturn(pending);
+                    return;
+                }
+            }
+
+            if (isServerClosed) {
+                document.getElementById('view-home').classList.add('hidden');
+                document.getElementById('view-maintenance').classList.remove('hidden');
+            }
+        });
+
+        async function redirectToSitetop() {
+            const btnGet = document.getElementById('btn-get');
+            let isNavigatingToSitetop = false;
+            btnGet.disabled = true;
+
+            try {
+                const adminBypass = await hasValidAdminSession();
+                if (!adminBypass) {
+                    await detectClientNetwork();
+                    await loadAndSyncQuota();
+                }
+                await syncFromServer();
+
+                if (isServerClosed) {
+                    alert("⚠ Server đang bảo trì. Vui lòng quay lại sau!");
+                    renderQuotaCountdown();
+                    return;
+                }
+
+                const now = Date.now();
+                const isActiveCycle = quotaRecord.cycleStart > 0 && (now - quotaRecord.cycleStart) < WINDOW_24H_MS;
+                if (!adminBypass && isActiveCycle && (quotaRecord.count || 0) >= MAX_DAILY_USES) {
+                    const leftMs = Math.max(0, WINDOW_24H_MS - (now - quotaRecord.cycleStart));
+                    alert(`Bạn đã dùng hết 2/2 lượt. Còn ${formatRemainingHMS(leftMs)} nữa mới được get tiếp.`);
+                    renderQuotaCountdown();
+                    return;
+                }
+
+                const targetCat = getActiveUserCategory();
+                if (!targetCat) {
+                    alert('Vui lòng chọn mục key.');
+                    return;
+                }
+                if (!targetCat.keys || targetCat.keys.length === 0) {
+                    alert(`Kho key của mục "${targetCat.name}" hiện đang hết key!`);
+                    return;
+                }
+
+                // Chỉ tạo phiên chờ. Chưa lấy key khỏi kho và chưa cộng lượt.
+                const code = randomSessionCode();
+                const pending = {
+                    code,
+                    categoryId: targetCat.id,
+                    createdAt: Date.now(),
+                    deviceId: getDeviceFingerprint(),
+                    adminBypass
+                };
+                localStorage.setItem('_jc_pending_sitetop', JSON.stringify(pending));
+                const pendingRes = await fetch(`${FIREBASE_DB_URL}/pending_sessions/${encodeURIComponent(code)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ categoryId: targetCat.id, createdAt: pending.createdAt, deviceId: pending.deviceId, adminBypass, status: 'pending' })
+                });
+                if (!pendingRes.ok) throw new Error('Firebase không lưu được phiên chờ.');
+
+                const destination = new URL(getCurrentBaseUrl(), window.location.href);
+                destination.hash = 'key=' + code;
+                const sitetopQuickLink = `https://sitetop.net/st?api=${encodeURIComponent(SITETOP_API_TOKEN)}&url=${encodeURIComponent(destination.toString())}`;
+                isNavigatingToSitetop = true;
+                window.location.href = sitetopQuickLink;
+            } catch (e) {
+                console.error('Không thể tạo phiên SiteTop:', e);
+                alert('Không thể khởi tạo phiên. Vui lòng thử lại.');
+            } finally {
+                if (btnGet && !isNavigatingToSitetop) renderQuotaCountdown();
+            }
+        }
+
+        async function completeSitetopReturn(pending) {
+            // Kiểm tra phiên Firebase để đối chiếu đúng nonce đã phát hành.
+            try {
+                const sessionRes = await fetch(`${FIREBASE_DB_URL}/pending_sessions/${encodeURIComponent(pending.code)}.json`, { cache: 'no-store' });
+                if (!sessionRes.ok) throw new Error('Không xác minh được phiên');
+                const remote = await sessionRes.json();
+                if (!remote || remote.status !== 'pending' || remote.categoryId !== pending.categoryId ||
+                    Number(remote.createdAt) !== Number(pending.createdAt) || remote.deviceId !== pending.deviceId) {
+                    throw new Error('Phiên không hợp lệ hoặc đã sử dụng');
+                }
+
+                const adminBypass = !!pending.adminBypass && await hasValidAdminSession();
+                if (pending.adminBypass && !adminBypass) throw new Error('Phiên Admin không còn hợp lệ.');
+                if (!adminBypass) {
+                    await detectClientNetwork();
+                    await loadAndSyncQuota();
+                }
+                await syncFromServer();
+
+                if (isServerClosed) throw new Error('Server đang bảo trì');
+                const now = Date.now();
+                if (!adminBypass && quotaRecord.cycleStart > 0 && now - quotaRecord.cycleStart < WINDOW_24H_MS && quotaRecord.count >= MAX_DAILY_USES) {
+                    throw new Error('Bạn đã hết lượt trong chu kỳ 24 giờ.');
+                }
+
+                // Chống đổi IP trong chu kỳ: giữ nguyên quy tắc quota đang dùng.
+                if (!adminBypass && quotaRecord.cycleStart > 0 && quotaRecord.lastIp && detectedPublicIP && quotaRecord.lastIp !== detectedPublicIP) {
+                    throw new Error('Phát hiện thay đổi IP trong chu kỳ. Không thể nhận key.');
+                }
+
+                const category = cachedCategories.find(c => c.id === pending.categoryId);
+                if (!category || !Array.isArray(category.keys) || category.keys.length === 0) {
+                    throw new Error('Kho key đã hết hoặc mục key không còn tồn tại.');
+                }
+
+                const assignedKey = category.keys.shift();
+                const saved = await pushDataToServer({});
+                if (!saved) throw new Error('Không thể cập nhật kho key.');
+                if (!adminBypass) consumeOneQuota();
+
+                await fetch(`${FIREBASE_DB_URL}/pending_sessions/${encodeURIComponent(pending.code)}.json`, {
+                    method: 'PATCH',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: 'completed', completedAt: Date.now() })
+                });
+                localStorage.removeItem('_jc_pending_sitetop');
+                showKeyScreen(assignedKey);
+            } catch (e) {
+                console.error('Xác minh trả về SiteTop thất bại:', e);
+                localStorage.removeItem('_jc_pending_sitetop');
+                alert(e.message || 'Phiên nhận key không hợp lệ. Vui lòng thực hiện lại.');
+                resetPageClean();
+            }
+        }
+
+        async function returnKeyToStore(keyToReturn, catId) {
+            if (!keyToReturn) return;
+            await syncFromServer();
+            let targetCat = cachedCategories.find(c => c.id === catId) || cachedCategories[0];
+            if (!targetCat) return;
+            targetCat.keys = Array.isArray(targetCat.keys) ? targetCat.keys : [];
+            if (!targetCat.keys.includes(keyToReturn)) {
+                targetCat.keys.push(keyToReturn);
+                await pushDataToServer({});
+            }
+        }
+
+        function showKeyScreen(keyText) {
+            document.body.style.backgroundColor = '#05060d';
+            document.body.style.backgroundImage = 'none';
+            document.getElementById('bg-overlay').style.display = 'none';
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-success').classList.remove('hidden');
+            document.getElementById('result-key').value = keyText;
+            document.getElementById('result-key-text').innerText = keyText;
+            copyKey();
+        }
+
+        function copyKey() {
+            const keyInput = document.getElementById('result-key');
+            const toast = document.getElementById('copy-toast');
+            const val = keyInput.value;
+            if (!val) return;
+
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(val).then(() => {
+                    toast.classList.remove('opacity-0');
+                    setTimeout(() => toast.classList.add('opacity-0'), 2500);
+                }).catch(() => fallbackCopy(val, toast));
+            } else {
+                fallbackCopy(val, toast);
+            }
+        }
+
+        function fallbackCopy(val, toast) {
+            const temp = document.createElement('textarea');
+            temp.value = val;
+            temp.setAttribute('readonly', '');
+            temp.style.position = 'absolute';
+            temp.style.left = '-9999px';
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                toast.classList.remove('opacity-0');
+                setTimeout(() => toast.classList.add('opacity-0'), 2500);
+            } catch (e) {}
+            document.body.removeChild(temp);
+        }
+
+        function resetPage() {
+            localStorage.removeItem('_sys_act_s');
+            localStorage.removeItem('_jc_pending_sitetop');
+            resetPageClean();
+        }
+
+        function resetPageClean() {
+            window.location.href = getCurrentBaseUrl();
+        }
+
+        async function openAdminDashboard() {
+            if (localStorage.getItem('admin_logged_in') !== 'true') {
+                document.getElementById('modal-admin-login').classList.remove('hidden');
+                return;
+            }
+            if (!(await verifyAdminSession())) return;
+            document.getElementById('modal-admin-dashboard').classList.remove('hidden');
+            await syncFromServer();
+            updateServerStatusUI();
+            renderAdminCategoryControls();
+            renderKeyList();
+            if (adminVersionTimer) clearInterval(adminVersionTimer);
+            adminVersionTimer = setInterval(async () => {
+                if (!document.getElementById('modal-admin-dashboard').classList.contains('hidden')) {
+                    await verifyAdminSession();
+                }
+            }, 10000);
+        }
+
+        function closeAdminDashboard() {
+            document.getElementById('modal-admin-dashboard').classList.add('hidden');
+        }
+
+        function handleBgFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 1000;
+                    const scale = Math.min(1, maxWidth / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    tempBgBase64 = canvas.toDataURL('image/jpeg', 0.75);
+                    document.getElementById('bg-preview-img').src = tempBgBase64;
+                    document.getElementById('modal-bg-confirm').classList.remove('hidden');
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+            event.target.value = "";
+        }
+
+        async function confirmNewBackground() {
+            if (tempBgBase64) {
+                currentBackground = tempBgBase64;
+                const ok = await pushDataToServer({ background: currentBackground });
+                if (ok) alert("Đã cập nhật ảnh nền đồng bộ toàn cầu thành công!");
+            }
+            cancelNewBackground();
+        }
+
+        function cancelNewBackground() {
+            tempBgBase64 = null;
+            document.getElementById('modal-bg-confirm').classList.add('hidden');
+        }
+
+        async function resetDefaultBackground() {
+            currentBackground = "";
+            const ok = await pushDataToServer({ background: "" });
+            if (ok) alert("Đã khôi phục ảnh nền mặc định cho tất cả mọi người!");
+        }
+
+        async function toggleServerStatus() {
+            isServerClosed = !isServerClosed;
+            await pushDataToServer({ server_closed: isServerClosed });
+            updateServerStatusUI();
+        }
+
+        function updateServerStatusUI() {
+            const statusText = document.getElementById('server-status-text');
+            const btnToggle = document.getElementById('btn-toggle-server');
+
+            const badge = document.getElementById('server-status-badge');
+            if (isServerClosed) {
+                statusText.innerText = "Trạng thái: BẬT • Server đang bảo trì";
+                statusText.className = "text-xs text-red-400 font-semibold";
+                if (badge) {
+                    badge.innerText = "BẬT";
+                    badge.className = "rounded-lg bg-red-500/20 text-red-300 px-2.5 py-1.5 text-[11px] font-extrabold";
+                }
+                btnToggle.innerText = "TẮT bảo trì / Mở Server";
+                btnToggle.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer";
+            } else {
+                statusText.innerText = "Trạng thái: TẮT • Server đang hoạt động";
+                statusText.className = "text-xs ocean-text font-semibold";
+                if (badge) {
+                    badge.innerText = "TẮT";
+                    badge.className = "rounded-lg bg-emerald-500/20 text-emerald-300 px-2.5 py-1.5 text-[11px] font-extrabold";
+                }
+                btnToggle.innerText = "BẬT bảo trì / Đóng Server";
+                btnToggle.className = "w-full bg-red-600 hover:bg-red-500 text-white px-4 py-2.5 rounded-xl text-xs font-bold transition cursor-pointer";
+            }
+        }
+
+        async function addNewKeys() {
+            const rawText = document.getElementById('input-new-keys').value;
+            if (!rawText.trim()) {
+                alert("Vui lòng nhập ít nhất một key!");
+                return;
+            }
+
+            const newLines = rawText.split('\n').map(k => k.trim()).filter(k => k.length > 0);
+            await syncFromServer();
+            const targetCat = getActiveAdminCategory();
+            if (!targetCat) {
+                alert("Chưa có mục nào để thêm key!");
+                return;
+            }
+
+            targetCat.keys = Array.isArray(targetCat.keys) ? targetCat.keys : [];
+            let addedCount = 0;
+            newLines.forEach(k => {
+                targetCat.keys.push(k);
+                addedCount++;
+            });
+
+            const ok = await pushDataToServer({});
+            if (!ok) return;
+            document.getElementById('input-new-keys').value = "";
+            renderAdminCategoryControls();
+            renderKeyList();
+            alert(`Đã thêm thành công ${addedCount} key vào mục "${targetCat.name}"!`);
+        }
+
+        function renderKeyList() {
+            const targetCat = getActiveAdminCategory();
+            const keys = (targetCat && Array.isArray(targetCat.keys)) ? targetCat.keys : [];
+            document.getElementById('key-count').innerText = String(keys.length);
+
+            const container = document.getElementById('key-list-container');
+            container.innerHTML = "";
+
+            if (keys.length === 0) {
+                container.innerHTML = `<div class="empty">Kho key của mục này đang trống</div>`;
+                return;
+            }
+
+            keys.forEach((k, index) => {
+                const item = document.createElement('div');
+                item.className = "key-row";
+                item.innerHTML = `
+                    <span class="ocean-text">${index + 1}. ${escapeHtml(k)}</span>
+                    <button type="button" onclick="deleteOneKey(${index})" class="chip chip-red">Xóa</button>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        async function deleteOneKey(index) {
+            await syncFromServer();
+            const targetCat = getActiveAdminCategory();
+            if (!targetCat || !Array.isArray(targetCat.keys)) return;
+            targetCat.keys.splice(index, 1);
+            await pushDataToServer({});
+            renderAdminCategoryControls();
+            renderKeyList();
+        }
+
+        async function clearAllKeys() {
+            const targetCat = getActiveAdminCategory();
+            const catName = targetCat ? targetCat.name : "mục hiện tại";
+            if (confirm(`Bạn có chắc chắn muốn xóa toàn bộ kho key của mục "${catName}" trên Firebase không?`)) {
+                await syncFromServer();
+                const currentCat = getActiveAdminCategory();
+                if (currentCat) {
+                    currentCat.keys = [];
+                }
+                await pushDataToServer({});
+                renderAdminCategoryControls();
+                renderKeyList();
+            }
+        }
+    
+    </script>
+
+    <!-- ============ 3D SCENE + UI ENHANCE ============ -->
+    <script>
+    (function () {
+        'use strict';
+
+        /* ---------------- 3D BACKGROUND ---------------- */
+        var cv = document.getElementById('scene3d');
+        var ctx = cv ? cv.getContext('2d', { alpha: true }) : null;
+        var W = 0, H = 0, DPR = 1, R = 260, CX = 0, CY = 0;
+        var bgGrad = null, glowGrad = null, violetGrad = null, vigGrad = null;
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var isSmall = window.matchMedia('(max-width: 760px)').matches;
+
+        var PHI = (1 + Math.sqrt(5)) / 2;
+        var RAW = [
+            [-1, PHI, 0], [1, PHI, 0], [-1, -PHI, 0], [1, -PHI, 0],
+            [0, -1, PHI], [0, 1, PHI], [0, -1, -PHI], [0, 1, -PHI],
+            [PHI, 0, -1], [PHI, 0, 1], [-PHI, 0, -1], [-PHI, 0, 1]
+        ];
+        var V = RAW.map(function (p) {
+            var l = Math.sqrt(p[0] * p[0] + p[1] * p[1] + p[2] * p[2]);
+            return [p[0] / l, p[1] / l, p[2] / l];
+        });
+        var EDGES = [];
+        (function () {
+            for (var a = 0; a < V.length; a++) {
+                for (var b = a + 1; b < V.length; b++) {
+                    var dx = V[a][0] - V[b][0], dy = V[a][1] - V[b][1], dz = V[a][2] - V[b][2];
+                    if (Math.sqrt(dx * dx + dy * dy + dz * dz) < 1.15) EDGES.push([a, b]);
+                }
+            }
+        })();
+
+        var NV = isSmall ? 110 : 210;
+        var PARTS = [];
+        for (var i = 0; i < NV; i++) {
+            var u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, rr = 1.3 + Math.random() * 2.5;
+            var s = Math.sqrt(1 - u * u);
+            PARTS.push({
+                x: Math.cos(th) * s * rr,
+                y: u * rr,
+                z: Math.sin(th) * s * rr,
+                k: 0.3 + Math.random() * 0.9,
+                violet: Math.random() < 0.33,
+                ph: Math.random() * Math.PI * 2
+            });
+        }
+
+        function makeRing(radius, tiltX, tiltZ, seg) {
+            var pts = [];
+            for (var i = 0; i <= seg; i++) {
+                var a = i / seg * Math.PI * 2;
+                var x = Math.cos(a) * radius, y = 0, z = Math.sin(a) * radius;
+                var y1 = y * Math.cos(tiltX) - z * Math.sin(tiltX);
+                var z1 = y * Math.sin(tiltX) + z * Math.cos(tiltX);
+                var x2 = x * Math.cos(tiltZ) - y1 * Math.sin(tiltZ);
+                var y2 = x * Math.sin(tiltZ) + y1 * Math.cos(tiltZ);
+                pts.push([x2, y2, z1]);
+            }
+            return pts;
+        }
+
+        var RINGS = [
+            { pts: makeRing(1.72, 1.15, 0.20, 96), col: '34,211,238', spin: 0.28, w: 1.5, alpha: 0.30 },
+            { pts: makeRing(2.06, 0.35, 1.05, 96), col: '167,139,250', spin: -0.20, w: 1.2, alpha: 0.24 },
+            { pts: makeRing(2.46, 1.42, -0.60, 108), col: '56,189,248', spin: 0.13, w: 1.0, alpha: 0.16 }
+        ];
+
+        var yaw = 0, pitch = 0, mx = 0, my = 0, tmx = 0, tmy = 0;
+
+        function resize() {
+            if (!cv) return;
+            DPR = Math.min(window.devicePixelRatio || 1, 2);
+            W = window.innerWidth;
+            H = window.innerHeight;
+            cv.width = Math.floor(W * DPR);
+            cv.height = Math.floor(H * DPR);
+            cv.style.width = W + 'px';
+            cv.style.height = H + 'px';
+            ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+            R = Math.max(180, Math.min(W, H) * 0.36);
+            if (R > 400) R = 400;
+            CX = W * 0.5;
+            CY = H * 0.42;
+
+            bgGrad = ctx.createLinearGradient(0, 0, W * 0.6, H);
+            bgGrad.addColorStop(0, 'rgba(7,9,20,0.80)');
+            bgGrad.addColorStop(0.45, 'rgba(8,10,24,0.76)');
+            bgGrad.addColorStop(1, 'rgba(4,4,11,0.86)');
+
+            glowGrad = ctx.createRadialGradient(CX, CY, 0, CX, CY, R * 2.1);
+            glowGrad.addColorStop(0, 'rgba(34,211,238,0.20)');
+            glowGrad.addColorStop(0.42, 'rgba(59,130,246,0.10)');
+            glowGrad.addColorStop(1, 'rgba(0,0,0,0)');
+
+            violetGrad = ctx.createRadialGradient(CX - R * 0.9, CY + R * 0.8, 0, CX - R * 0.9, CY + R * 0.8, R * 1.9);
+            violetGrad.addColorStop(0, 'rgba(139,92,246,0.18)');
+            violetGrad.addColorStop(1, 'rgba(0,0,0,0)');
+
+            vigGrad = ctx.createRadialGradient(CX, CY * 0.9, R * 0.4, CX, CY, Math.max(W, H) * 0.82);
+            vigGrad.addColorStop(0, 'rgba(3,4,10,0)');
+            vigGrad.addColorStop(1, 'rgba(3,4,10,0.72)');
+        }
+
+        function project(p) {
+            var cy = Math.cos(yaw), sy = Math.sin(yaw);
+            var x1 = p[0] * cy + p[2] * sy;
+            var z1 = -p[0] * sy + p[2] * cy;
+            var cx = Math.cos(pitch), sx = Math.sin(pitch);
+            var y1 = p[1] * cx - z1 * sx;
+            var z2 = p[1] * sx + z1 * cx;
+            var persp = 3.4 / (3.4 + z2);
+            return { x: CX + x1 * R * persp, y: CY + y1 * R * persp, z: z2, s: persp };
+        }
+
+        var acc = 0, last = 0;
+
+        function draw(ts) {
+            if (!ctx) return;
+            var dt = last ? Math.min(0.05, (ts - last) / 1000) : 0.016;
+            last = ts;
+            acc += dt;
+
+            mx += (tmx - mx) * 0.045;
+            my += (tmy - my) * 0.045;
+
+            var scrollY = window.pageYOffset || 0;
+            yaw = acc * 0.13 + mx * 0.55;
+            pitch = -0.16 + my * 0.38 + Math.sin(acc * 0.22) * 0.05;
+            CY = H * 0.42 - Math.min(scrollY, 700) * 0.08 + my * 12;
+
+            ctx.clearRect(0, 0, W, H);
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            ctx.fillStyle = violetGrad;
+            ctx.fillRect(0, 0, W, H);
+            ctx.fillStyle = glowGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            /* rings */
+            for (var r = 0; r < RINGS.length; r++) {
+                var ring = RINGS[r];
+                var spin = acc * ring.spin;
+                var cs = Math.cos(spin), sn = Math.sin(spin);
+                var first = true;
+                ctx.beginPath();
+                for (var q = 0; q < ring.pts.length; q++) {
+                    var p = ring.pts[q];
+                    var px = p[0] * cs + p[2] * sn;
+                    var pz = -p[0] * sn + p[2] * cs;
+                    var pp = project([px, p[1], pz]);
+                    if (first) { ctx.moveTo(pp.x, pp.y); first = false; }
+                    else { ctx.lineTo(pp.x, pp.y); }
+                }
+                ctx.strokeStyle = 'rgba(' + ring.col + ',' + ring.alpha + ')';
+                ctx.lineWidth = ring.w;
+                ctx.stroke();
+            }
+
+            /* wireframe */
+            var proj = [];
+            for (var k = 0; k < V.length; k++) proj.push(project(V[k]));
+
+            ctx.beginPath();
+            for (var e = 0; e < EDGES.length; e++) {
+                var a1 = proj[EDGES[e][0]], b1 = proj[EDGES[e][1]];
+                ctx.moveTo(a1.x, a1.y);
+                ctx.lineTo(b1.x, b1.y);
+            }
+            ctx.strokeStyle = 'rgba(34,211,238,0.09)';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+            ctx.strokeStyle = 'rgba(125,211,252,0.34)';
+            ctx.lineWidth = 1.05;
+            ctx.stroke();
+
+            /* vertex nodes */
+            for (var n = 0; n < proj.length; n++) {
+                var vp = proj[n];
+                var va = Math.max(0.18, Math.min(0.95, (1.5 - vp.z) / 2.6));
+                ctx.beginPath();
+                ctx.arc(vp.x, vp.y, 2.1 * vp.s + 0.6, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(165,243,252,' + va.toFixed(3) + ')';
+                ctx.fill();
+            }
+
+            /* particles */
+            for (var m = 0; m < PARTS.length; m++) {
+                var pt = PARTS[m];
+                var drift = Math.sin(acc * pt.k * 0.6 + pt.ph) * 0.06;
+                var pj = project([pt.x, pt.y + drift, pt.z]);
+                if (pj.s <= 0.05) continue;
+                var depth = Math.max(0.1, Math.min(1, (1.9 - pj.z) / 3.4));
+                var alpha = depth * 0.75;
+                var size = Math.max(0.5, 1.55 * pj.s * pt.k);
+                ctx.beginPath();
+                ctx.arc(pj.x, pj.y, size, 0, Math.PI * 2);
+                ctx.fillStyle = pt.violet
+                    ? 'rgba(167,139,250,' + alpha.toFixed(3) + ')'
+                    : 'rgba(125,211,252,' + alpha.toFixed(3) + ')';
+                ctx.fill();
+            }
+
+            ctx.fillStyle = vigGrad;
+            ctx.fillRect(0, 0, W, H);
+
+            if (!reduceMotion) requestAnimationFrame(draw);
+        }
+
+        if (cv) {
+            resize();
+            window.addEventListener('resize', resize, { passive: true });
+            window.addEventListener('pointermove', function (e) {
+                tmx = (e.clientX / window.innerWidth - 0.5) * 2;
+                tmy = (e.clientY / window.innerHeight - 0.5) * 2;
+            }, { passive: true });
+
+            if (reduceMotion) { draw(0); }
+            else { requestAnimationFrame(draw); }
+
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden && !reduceMotion) { last = 0; requestAnimationFrame(draw); }
+            });
+        }
+
+        /* ---------------- CARD TILT ---------------- */
+        (function () {
+            if (window.matchMedia('(pointer: coarse)').matches) return;
+            var els = Array.prototype.slice.call(document.querySelectorAll('[data-tilt]'));
+            if (!els.length) return;
+            var tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
+
+            function loop() {
+                cx += (tx - cx) * 0.09;
+                cy += (ty - cy) * 0.09;
+                for (var i = 0; i < els.length; i++) {
+                    var el = els[i];
+                    var s = parseFloat(el.getAttribute('data-tilt')) || 5;
+                    el.style.transform = 'perspective(1200px) rotateX(' + (-cy * s).toFixed(2) + 'deg) rotateY(' + (cx * s).toFixed(2) + 'deg) translateZ(0)';
+                }
+                if (Math.abs(tx - cx) > 0.0015 || Math.abs(ty - cy) > 0.0015) {
+                    raf = requestAnimationFrame(loop);
+                } else { raf = null; }
+            }
+
+            window.addEventListener('pointermove', function (e) {
+                tx = (e.clientX / window.innerWidth - 0.5) * 2;
+                ty = (e.clientY / window.innerHeight - 0.5) * 2;
+                if (!raf) raf = requestAnimationFrame(loop);
+            }, { passive: true });
+        })();
+
+        /* ---------------- ADMIN TABS ---------------- */
+        window.switchAdminTab = function (name, btn) {
+            var panes = document.querySelectorAll('#modal-admin-dashboard .tab-pane');
+            for (var i = 0; i < panes.length; i++) {
+                panes[i].classList.toggle('active', panes[i].getAttribute('data-pane') === name);
+            }
+            var tabs = document.querySelectorAll('#modal-admin-dashboard .tab');
+            for (var j = 0; j < tabs.length; j++) {
+                tabs[j].classList.toggle('active', tabs[j] === btn);
+            }
+        };
+    })();
+    </script>
+</body>
+</html>
